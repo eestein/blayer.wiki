@@ -31,3 +31,19 @@ namespace UserNamespace
 ```
 
 This project should reference `Blayer.Data` and `YourNamespace.Poco` (if you have that project).
+
+#### Inside the POCO project
+
+Just your regular POCO classes
+
+### Setting up
+
+Copy the folders under `Blayer.Data/Templates` to:
+
+`C:\Program Files (x86)\<your_vs_version>\Common7\IDE\ItemTemplates\CSharp\Blayer`
+
+Example:
+
+`C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\ItemTemplates\CSharp\Blayer`
+
+This will allow you to use the code templates provided to be used with Blayer.
