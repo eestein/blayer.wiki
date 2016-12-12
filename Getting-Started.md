@@ -2,7 +2,7 @@
 
 ### Project Structure
 
-You only need one project to handle your domain interactions to work with Blayer.Data, but desirably you'd have the following structure:
+You only need one project to handle your domain interactions to work with `Blayer.Data`, but desirably you'd have the following structure:
 
 Create 2 projects:
 
