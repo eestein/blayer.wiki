@@ -1,5 +1,4 @@
-Notifications are triggered every time a record is successfully created/modified/removed in the database.
-Let's say that for every User that is created we need to cryptograph the password, and set the creation date. This is how we would do it:
+Notifications are triggered every time a record is successfully created/modified/removed in the database. This is how we use it:
 
 1. Right-click your Notifications folder inside the Domain project and select `Add > New Item`
 1. Select Blayer and choose Notify
