@@ -68,4 +68,24 @@ entity.Password = pwd;
 entity.CreationDate = DateTime.Now;
 ```
 
+After that is done we need to go back to our repository class and tell it to use this additional step. Like this:
+
+```csharp
+using Blayer.Data;
+using Your.Namespace.Poco;
+
+namespace Your.Namespace.Domain.Repositories
+{
+    public class UserRepository : Repository<User>
+    {
+        public override IAdditionalStep GetAdditionalStep()
+        {
+            return new AdditionalSteps.UserAdditionalSteps();
+        }
+    }
+}
+```
+
+That's it, now `Blayer.Data` knows about this customization.
+
 Now every time we add a new record of type User the password will be encrypted and the property `CreationDate` will be set.
