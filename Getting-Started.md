@@ -4,8 +4,8 @@ You only need one project to handle your domain interactions to work with `Blaye
 
 Create 2 projects:
 
-1. `YourNamespace.Domain`
-1. `YourNamespace.Poco`
+1. `Your.Namespace.Domain`
+1. `Your.Namespace.Poco`
 
 ### Inside the domain project
 
@@ -28,7 +28,7 @@ namespace UserNamespace
 }
 ```
 
-This project should reference `Blayer.Data` and `YourNamespace.Poco` (if you have that project).
+This project should reference `Blayer.Data` and `Your.Namespace.Poco` (if you have that project).
 
 ### Inside the POCO project
 
