@@ -16,7 +16,7 @@ namespace Your.Namespace.Domain.Repositories
 }
 ```
 
-If you created a POCO project, which you should :), you must add this using:
+If you created a POCO project, which you should've :), you must add this using:
 
 `using Your.Namespace.Poco;`
 
