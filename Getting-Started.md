@@ -62,3 +62,8 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 # More information:
 
 * [Creating POCO classes](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Creating Repositories](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Creating ModelConfiguration](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Creating AdditionalSteps](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Creating Notifications](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Creating Validations](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
