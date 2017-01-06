@@ -21,7 +21,7 @@ Folders:
 
 A file in the root of the project named `AppConfiguration` (just an example) with the content:
 
-```
+```csharp
 namespace UserNamespace
 {
     public class AppConfiguration : RepositoryConfiguration
