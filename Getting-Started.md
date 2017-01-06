@@ -2,10 +2,12 @@
 
 You only need one project to handle your domain interactions to work with `Blayer.Data`, but desirably you'd have the following structure:
 
-Create 2 projects:
+- Create 2 projects:
 
-1. `Your.Namespace.Domain`
-1. `Your.Namespace.Poco`
+  1. `Your.Namespace.Domain`
+  1. `Your.Namespace.Poco`
+
+- Add `Blayer.Data` to your domain project
 
 ### Inside the domain project
 
@@ -17,7 +19,7 @@ Folders:
 4. Repositories
 5. Validations
 
-A file in the root of the project named `AppConfiguration` with the content:
+A file in the root of the project named `AppConfiguration` (just an example) with the content:
 
 ```
 namespace UserNamespace
@@ -28,13 +30,13 @@ namespace UserNamespace
 }
 ```
 
-This project should reference `Blayer.Data` and `Your.Namespace.Poco` (if you have that project).
+This project **should** reference `Blayer.Data` and `Your.Namespace.Poco` (if you have that project).
 
 ### Inside the POCO project
 
 Just your regular POCO classes
 
-# Setting up
+# Setting up the templates
 
 Copy the folders under `Blayer.Data/Templates` to:
 
@@ -57,10 +59,6 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 1. Run devenv /setup.
 1. Run Visual Studio.
 
-# Creating POCO classes
+# More information:
 
-1. Right-click your POCO project and select Add > New Item
-1. Select Blayer and choose POCO
-1. Name your POCO class
-
-![](https://cloud.githubusercontent.com/assets/2049255/21119620/90360482-c0aa-11e6-9ed1-df4e9d589f89.png)
+* [Creating POCO classes](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
