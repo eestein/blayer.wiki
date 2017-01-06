@@ -6,7 +6,7 @@
 
 Once you've done that a new file is created with the name you provided and this code:
 
-```
+```csharp
 using Blayer.Data;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -25,7 +25,7 @@ namespace Your.Namespace.Poco
 
 The only thing you need to do now is add your table's name inside the `Table` parameter and set its schema using the `Schema` property. You can also add the fields that represent your table. The code would be something like this:
 
- ```
+ ```csharp
 using Blayer.Data;
 using System.ComponentModel.DataAnnotations.Schema;
 
