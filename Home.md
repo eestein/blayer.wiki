@@ -77,13 +77,13 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 
 # Explanation of the interfaces IAdditionalStep, IValidate and INotify
 
-## IAdditionalStep
+### IAdditionalStep
 Is ...
 
-## IValidate
+### IValidate
 Is ...
 
-## INotify
+### INotify
 Is ...
 
 Every class implementing any of those interfaces will have a method with a switch inside. Depending on the state of the record a specific section is hit. The properties are as informed below:
