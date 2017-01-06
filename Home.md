@@ -74,3 +74,20 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Creating Validations]
 * [Performing CRUD operations]
 * [Performing SQL queries]
+
+# Explanation of the interfaces IAdditionalStep, IValidate and INotify
+
+## IAdditionalStep
+Is ...
+
+## IValidate
+Is ...
+
+## INotify
+Is ...
+
+Every class implementing any of those interfaces will have a method with a switch inside. Depending on the state of the record a specific section is hit. The properties are as informed below:
+
+* `System.Data.Entity.EntityState state`: state of the record. If it is being created, modified or deleted
+* `object entityObject`: 
+* `object originalEntity`: 
