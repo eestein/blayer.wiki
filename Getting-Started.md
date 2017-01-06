@@ -67,3 +67,4 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Creating AdditionalSteps](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
 * [Creating Notifications](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
 * [Creating Validations](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
+* [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
