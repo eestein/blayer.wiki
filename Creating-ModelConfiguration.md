@@ -65,4 +65,24 @@ namespace Your.Namespace.Domain.ModelConfiguration
 }
 ```
 
-I'm not going to explain here all the things you can do inside `OnModelCreating`, but you can find more than enough information online.
+After that is done we need to go back to our repository class and tell it to use this model configuration. Like this:
+
+```csharp
+using Blayer.Data;
+using Your.Namespace.Poco;
+
+namespace Your.Namespace.Domain.Repositories
+{
+    public class UserRepository : Repository<User>
+    {
+        public override IModelConfiguration GetConfiguration()
+        {
+            return new ModelConfiguration.UserModelConfiguration();
+        }
+    }
+}
+```
+
+That's it, now `Blayer.Data` knows about this customization.
+
+> I'm not going to explain here all the things you can do inside `OnModelCreating`, but you can find more than enough information online.
