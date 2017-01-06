@@ -70,7 +70,7 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Creating Repositories](https://github.com/eestein/blayer/wiki/Creating-Repositories)
 * [Creating ModelConfiguration](https://github.com/eestein/blayer/wiki/Creating-ModelConfiguration)
 * [Creating AdditionalSteps](https://github.com/eestein/blayer/wiki/Creating-AdditionalSteps)
-* [Creating Notifications]
+* [Creating Notifications](https://github.com/eestein/blayer/wiki/Creating-Notifications)
 * [Creating Validations]
 * [Performing CRUD operations]
 * [Performing SQL queries]
