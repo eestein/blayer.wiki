@@ -64,7 +64,7 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 1. Run devenv /setup.
 1. Run Visual Studio.
 
-# More information:
+## More information:
 
 * [Creating POCO classes](https://github.com/eestein/blayer/wiki/Creating-POCO-classes)
 * [Creating Repositories](https://github.com/eestein/blayer/wiki/Creating-Repositories)
@@ -75,7 +75,7 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Performing CRUD operations]
 * [Performing SQL queries]
 
-# Explanation of the interfaces IAdditionalStep, IValidate and INotify
+## Explanation of the interfaces `IAdditionalStep`, `IValidate` and `INotify`
 
 ### IAdditionalStep
 Is ...
