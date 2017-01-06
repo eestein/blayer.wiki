@@ -85,4 +85,4 @@ namespace Your.Namespace.Domain.Repositories
 
 That's it, now `Blayer.Data` knows about this customization.
 
-> I'm not going to explain here all the things you can do inside `OnModelCreating`, but you can find more than enough information online.
+> I'm not going to explain here all the things you can do with `OnModelCreating`, but you can find more than enough information online.
