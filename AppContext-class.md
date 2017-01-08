@@ -1,7 +1,7 @@
 * [Constructor](https://github.com/eestein/blayer/wiki/AppContext-class#constructor)
 * [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#getrepository)
-* [CRUD operations]()
-* [Save]()
+* [CRUD operations](https://github.com/eestein/blayer/wiki/AppContext-class#crud-operations)
+* [Save](https://github.com/eestein/blayer/wiki/AppContext-class#save)
 
 ## Constructor
 
@@ -91,11 +91,11 @@ using (var ctx = new AppContext(new AppConfiguration()))
 
 ## CRUD operations
 
-* [`T Add<T>(T entity)`]()
-* [`T Add<T>()`]()
-* [`T Update<T>(T entity, string[] changedProperties)`]()
-* [`void Delete<T>(T entity)`]()
-* [`void DeleteWhere<T>(Expression<Func<T, bool>> where)`]()
+* [`T Add<T>(T entity)`](https://github.com/eestein/blayer/wiki/AppContext-class#t-addtt-entity)
+* [`T Add<T>()`](https://github.com/eestein/blayer/wiki/AppContext-class#t-addt)
+* [`T Update<T>(T entity, string[] changedProperties)`](https://github.com/eestein/blayer/wiki/AppContext-class#t-updatett-entity-string-changedproperties)
+* [`void Delete<T>(T entity)`](https://github.com/eestein/blayer/wiki/AppContext-class#void-deletett-entity)
+* [`void DeleteWhere<T>(Expression<Func<T, bool>> where)`](https://github.com/eestein/blayer/wiki/AppContext-class#void-deletewheretexpressionfunct-bool-where)
 
 ### `T Add<T>(T entity)`
 * Adds a new entity to the context with the provided data
