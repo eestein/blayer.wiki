@@ -1,3 +1,6 @@
+* [Constructor](https://github.com/eestein/blayer/wiki/AppContext-class#constructor)
+* [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#get-repository)
+
 ## Constructor
 
 ### `AppContext(RepositoryConfiguration config, params IRepository[] repositories)`
@@ -31,3 +34,5 @@ using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()
     return ctx.GetRepository<District>().GetAll();
 }
 ```
+
+## GetRepository
