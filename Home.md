@@ -79,7 +79,39 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 ## Explanation of the interfaces `IAdditionalStep`, `IValidate` and `INotify`
 
 ### IAdditionalStep
-Is ...
+Is used when we need to execute actions post validations. This is used for repetitive tasks that happen every time a record is created/updated and/or removed.
+
+Example: 
+
+Let's say we need to change the date and time of the last operation in a record. We [create a class implementing `IAdditionalStep`](https://github.com/eestein/blayer/wiki/Creating-AdditionalSteps) and use the following code:
+
+```csharp
+switch (state)
+{
+    // If the entity was added (data creation)
+    case System.Data.Entity.EntityState.Added:
+        {
+            entity.LastAction = DateTime.Now;
+        }
+        break;
+    // If the entity was removed (data removal)
+    case System.Data.Entity.EntityState.Deleted:
+        {
+
+        }
+        break;
+    // If the entity was updated (data update)
+    case System.Data.Entity.EntityState.Modified:
+        {
+            entity.LastAction = DateTime.Now;
+        }
+        break;
+    default:
+        break;
+}
+```
+
+This way every time we add or update one of the records represented by this repository the property `LastAction` will be automatically updated.
 
 ### IValidate
 Is ...
