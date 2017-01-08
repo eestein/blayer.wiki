@@ -121,6 +121,6 @@ Is ...
 
 Every class implementing any of those interfaces will have a method with a switch inside. Depending on the state of the record a specific section is hit. The properties are as informed below:
 
-* `System.Data.Entity.EntityState state`: state of the record. If it is being created, modified or deleted
-* `object entityObject`: 
-* `object originalEntity`: 
+* `System.Data.Entity.EntityState state`: Entity's current state - state of the record. If it is being created, modified or deleted.
+* `object entityObject`: Entity - the entity that is currently being processed.
+* `object originalEntity`: Unmodified entity - the original entity as it is in the database at the moment of this execution. This property is only present when the state is modified.
