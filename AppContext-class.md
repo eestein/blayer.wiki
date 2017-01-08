@@ -39,25 +39,47 @@ using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()
 
 ### `IRepository<T> GetRepository<T>()`
 * Retrieves a repository representing the database entity of the informed type.
-
-* `T : EntityBase` - Repository base class type
+* Type parameter:
+  * `T : EntityBase` - Repository base class type
  
 ***
 **Usage:**
 
 ```csharp
-
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var countryRepository = ctx.GetRepository<Country>();
+    return countryRepository.GetAll();
+}
 ```
+
+***
+***
 
 ### `TReturn GetRepository<T, TReturn>()`
 * Retrieves a repository casting to a specific type. Using it this way we're able to use repository specific methods.
-
-* `T : EntityBase` - Repository base class type (your POCO class)
-* `TReturn : Repository<T>` - Repository type
+* Type parameters:
+  * `T : EntityBase` - Repository base class type (your POCO class)
+  * `TReturn : Repository<T>` - Repository type
  
 ***
 **Usage:**
 
+Repository class:
 ```csharp
+public class CountryRepository : Repository<Country>
+{
+    public Country GetByCountryCode(string countryCode)
+    {
+        return GetAll().FirstOrDefault(c => c.CountryCode == countryCode);
+    }
+}
+```
 
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    return ctx.GetRepository<Country, CountryRepository>()
+              .GetByCountryCode("USA"); // repository specific method
+}
 ```
