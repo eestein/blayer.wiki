@@ -169,25 +169,41 @@ using (var ctx = new AppContext(new AppConfiguration()))
 ***
 
 ### `void Delete<T>(T entity)`
-* Updates an entity
+* Marks an entity for removal
 * Type parameter:
   * `T : EntityBase` - Type of the entity
 * Parameters:
   * `T entity` - Entity's data
-  * `string[] changedProperties` - Properties changed
  
 **Usage:**
 
 ```csharp
 using (var ctx = new AppContext(new AppConfiguration()))
 {
-    var account = ctx.Update(new Account
-    {
-        AccountId = 15,
-        LastAction = DateTime.Now, // should be done using `IAdditionalStep`. Here only for learning purposes
-        Name = "Super mega account"
-    }, new[] { "LastAction", "Name" });
+    var account = ctx.GetRepository<Account>().GetById(id);
+    ctx.Delete(account);
+    ctx.Save();
+}
+```
 
+***
+
+### `void DeleteWhere<T>(Expression<Func<T, bool>> where)`
+* Marks a group of entities for removal
+* Type parameter:
+  * `T : EntityBase` - Type of the entity
+* Parameters:
+  * `Expression<Func<T, bool>> where` - Expression to filter data to be removed
+ 
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var ids = new [] { 15, 22, 351, 11 };
+    
+    ctx.DeleteWhere<Account>(a => ids.Contains(a.AccountId));
+    ctx.DeleteWhere<Account>(a => a.CreationDate < DateTime.Now);
     ctx.Save();
 }
 ```
