@@ -1,12 +1,16 @@
 * [Constructor](https://github.com/eestein/blayer/wiki/AppContext-class#constructor)
 * [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#getrepository)
+* [CRUD operations]()
+* [Save]()
 
 ## Constructor
 
 ### `AppContext(RepositoryConfiguration config, params IRepository[] repositories)`
 * Creates a new context using repositories from the informed configuration. If `repositories` is informed, they are concatenated into the config ones.
- 
-***
+* Parameters:
+  * `RepositoryConfiguration config` - Repository configuration
+  * `IRepository[] repositories` - Extra repositories to be loaded
+
 **Usage:**
 
 Repository configuration class:
@@ -38,7 +42,7 @@ using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()
 ## GetRepository
 
 * [`IRepository<T> GetRepository<T>()`](https://github.com/eestein/blayer/wiki/AppContext-class#irepositoryt-getrepositoryt)
-* [`TReturn GetRepository<T, TReturn>()`]()
+* [`TReturn GetRepository<T, TReturn>()`](https://github.com/eestein/blayer/wiki/AppContext-class#treturn-getrepositoryt-treturn)
 
 ### `IRepository<T> GetRepository<T>()`
 * Retrieves a repository representing the database entity of the informed type.
@@ -84,3 +88,108 @@ using (var ctx = new AppContext(new AppConfiguration()))
               .GetByCountryCode("USA"); // repository specific method
 }
 ```
+
+## CRUD operations
+
+* [`T Add<T>(T entity)`]()
+* [`T Add<T>()`]()
+* [`T Update<T>(T entity, string[] changedProperties)`]()
+* [`void Delete<T>(T entity)`]()
+* [`void DeleteWhere<T>(Expression<Func<T, bool>> where)`]()
+
+### `T Add<T>(T entity)`
+* Adds a new entity to the context with the provided data
+* Type parameter:
+  * `T : EntityBase` - Type of the entity
+* Parameters:
+  * `T entity` - Entity's data
+ 
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var account = ctx.Add(new Account
+    {
+        CreationDate = DateTime.Now,
+        Name = "Super account"
+    });
+
+    ctx.Save();
+}
+```
+
+***
+
+### `T Add<T>()`
+* Adds a new, empty entity to the context
+* Type parameter:
+  * `T : EntityBase` - Type of the entity
+ 
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var account = ctx.Add<Account>();
+
+    account.CreationDate = DateTime.Now;
+    account.Name = "Super account";
+
+    ctx.Save();
+}
+```
+
+***
+
+### `T Update<T>(T entity, string[] changedProperties)`
+* Updates an entity
+* Type parameter:
+  * `T : EntityBase` - Type of the entity
+* Parameters:
+  * `T entity` - Entity's data
+  * `string[] changedProperties` - Properties changed
+ 
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var account = ctx.Update(new Account
+    {
+        AccountId = 15,
+        LastAction = DateTime.Now, // should be done using `IAdditionalStep`. Here only for learning purposes
+        Name = "Super mega account"
+    }, new[] { "LastAction", "Name" });
+
+    ctx.Save();
+}
+```
+
+***
+
+### `void Delete<T>(T entity)`
+* Updates an entity
+* Type parameter:
+  * `T : EntityBase` - Type of the entity
+* Parameters:
+  * `T entity` - Entity's data
+  * `string[] changedProperties` - Properties changed
+ 
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var account = ctx.Update(new Account
+    {
+        AccountId = 15,
+        LastAction = DateTime.Now, // should be done using `IAdditionalStep`. Here only for learning purposes
+        Name = "Super mega account"
+    }, new[] { "LastAction", "Name" });
+
+    ctx.Save();
+}
+```
+
+## Save
