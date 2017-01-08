@@ -228,4 +228,5 @@ See [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Performi
 * Removes the context from memory
 
 **Usage:**
+
 Usually you won't need to use this method, since most people use the `using` context wrapper. But if you are creating your custom context handler, than you'll need it.
