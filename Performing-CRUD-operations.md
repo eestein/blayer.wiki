@@ -9,9 +9,9 @@ Here we'll see how to perform CRUD operations using the library.
 We can add records to the database using a few different approaches:
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+public AccountViewModel Add(AccountViewModel data)
 {
-    public AccountViewModel Add(AccountViewModel data)
+    using (var ctx = new AppContext(new AppConfiguration()))
     {
         var account = ctx.Add(new Account
         {
