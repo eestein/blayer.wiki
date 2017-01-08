@@ -101,7 +101,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 }
 ```
 
-#### OR
+Another way of filtering data:
 
 ```csharp
 using (var ctx = new AppContext(new AppConfiguration()))
@@ -116,3 +116,33 @@ using (var ctx = new AppContext(new AppConfiguration()))
 ```
 
 ## Delete
+We can remove data using basically two methods:
+
+### Single
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var account = ctx.GetRepository<Account>().GetById(id);
+    ctx.Delete(account);
+    ctx.Save();
+}
+```
+
+### Multiple
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    ctx.DeleteWhere<Account>(a => ids.Contains(a.AccountId));
+    ctx.Save();
+}
+```
+
+Or:
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    ctx.DeleteWhere<Account>(a => a.CreationDate < DateTime.Now);
+    ctx.Save();
+}
+```
