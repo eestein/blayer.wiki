@@ -74,7 +74,7 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Creating Validations](https://github.com/eestein/blayer/wiki/Creating-Validations)
 * [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Performing-CRUD-operations)
 * [Performing SQL queries](https://github.com/eestein/blayer/wiki/Performing-SQL-queries)
-* [AppContext methods]
+* [AppContext methods](https://github.com/eestein/blayer/wiki/AppContext-methods)
 
 ## Explanation of the interfaces `IAdditionalStep`, `IValidate` and `INotify`
 
