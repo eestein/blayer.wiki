@@ -1,8 +1,8 @@
-## Constructors
+## Constructor
 
-### `AppContext(RepositoryConfiguration config)`
-* Creates a new context using repositories from the informed configuration. This should be the most common use case.
-
+### `AppContext(RepositoryConfiguration config, params IRepository[] repositories)`
+* Creates a new context using repositories from the informed configuration. If `repositories` is informed, they are concatenated into the config ones.
+ 
 ***
 **Usage:**
 
@@ -21,5 +21,13 @@ Business logic layer:
 using (var ctx = new AppContext(new AppConfiguration()))
 {
     return ctx.GetRepository<Country>().GetAll();
+}
+```
+
+Using extra repositories:
+```csharp
+using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()))
+{
+    return ctx.GetRepository<District>().GetAll();
 }
 ```
