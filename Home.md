@@ -73,7 +73,7 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 * [Creating Notifications](https://github.com/eestein/blayer/wiki/Creating-Notifications)
 * [Creating Validations](https://github.com/eestein/blayer/wiki/Creating-Validations)
 * [Performing CRUD operations]
-* [Performing SQL queries]
+* [Performing SQL queries](https://github.com/eestein/blayer/wiki/Performing-SQL-queries)
 
 ## Explanation of the interfaces `IAdditionalStep`, `IValidate` and `INotify`
 
