@@ -2,6 +2,7 @@
 * [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#getrepository)
 * [CRUD operations](https://github.com/eestein/blayer/wiki/AppContext-class#crud-operations)
 * [Save](https://github.com/eestein/blayer/wiki/AppContext-class#save)
+* [Dispose](https://github.com/eestein/blayer/wiki/AppContext-class#dispose)
 
 ## Constructor
 
@@ -210,7 +211,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 
 ## Save
 
-### void Save(bool disposeAfter = true)
+### `void Save(bool disposeAfter = true)`
 * Saves the attached entities
 * Parameters:
   * `bool disposeAfter` - If true, maintains the entities in memory for further access, else removes context from memory
@@ -220,3 +221,11 @@ If you need to access data from the saved entity/record, make sure you set `disp
 **Usage:**
 
 See [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Performing-CRUD-operations) for several examples
+
+## Dispose
+
+### `void Dispose()`
+* Removes the context from memory
+
+**Usage:**
+Usually you won't need to use this method, since most people use the `using` context wrapper. But if you are creating your custom context handler, than you'll need it.
