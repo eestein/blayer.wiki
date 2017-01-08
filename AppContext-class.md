@@ -3,6 +3,7 @@
 * [CRUD operations](https://github.com/eestein/blayer/wiki/AppContext-class#crud-operations)
 * [Save](https://github.com/eestein/blayer/wiki/AppContext-class#save)
 * [Dispose](https://github.com/eestein/blayer/wiki/AppContext-class#dispose)
+* [LoggedUser](https://github.com/eestein/blayer/wiki/AppContext-class#loggeduser)
 
 ## Constructor
 
@@ -230,3 +231,22 @@ See [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Performi
 **Usage:**
 
 Usually you won't need to use this method, since most people use the `using` context wrapper. But if you are creating your custom context handler, than you'll need it.
+
+## LoggedUser
+
+### `object LoggedUser`
+* Logged user. There's not secret here, a simple property in which we inform the logged user, if any.
+
+**Usage:**
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    ctx.LoggedUser = ctx.GetRepository<User, UserRepository>().GetByUsername("mr_user"); // repository specific method
+    
+    ctx.DeleteWhere<Account>(a => ids.Contains(a.AccountId));
+    ctx.Save();
+}
+```
+
+Even though this works fine, if you need to set the logged user most of the times, I'd recommend creating a wrapper class that handles the context's creation and disposal and there you set the logged user.
