@@ -209,3 +209,14 @@ using (var ctx = new AppContext(new AppConfiguration()))
 ```
 
 ## Save
+
+### void Save(bool disposeAfter = true)
+* Saves the attached entities
+* Parameters:
+  * `bool disposeAfter` - If true, maintains the entities in memory for further access, else removes context from memory
+
+If you need to access data from the saved entity/record, make sure you set `disposeAfter` to `false`. Otherwise the object will have been disposed after the `Save` call. (see examples below)
+
+**Usage:**
+
+See [Performing CRUD operations](https://github.com/eestein/blayer/wiki/Performing-CRUD-operations) for several examples
