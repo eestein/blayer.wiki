@@ -78,12 +78,16 @@ It's very likely VS won't just reload and show you the new templates, so you mig
 
 ## Explanation of the interfaces `IAdditionalStep`, `IValidate` and `INotify`
 
+* [IAdditionalStep](https://github.com/eestein/blayer/wiki#iadditionalstep)
+* [IValidate](https://github.com/eestein/blayer/wiki#ivalidate)
+* [INotify](https://github.com/eestein/blayer/wiki#inotify)
+
 ### IAdditionalStep
 Is used when we need to execute actions post validations. This is used for repetitive tasks that happen every time a record is created/updated and/or removed.
 
 Example: 
 
-Let's say we need to change the date and time of the last operation in a record. We [create a class implementing `IAdditionalStep`](https://github.com/eestein/blayer/wiki/Creating-AdditionalSteps) and use the following code:
+Let's say we need to change the date and time of the last operation in a record of type `X`. We [create a class implementing `IAdditionalStep`](https://github.com/eestein/blayer/wiki/Creating-AdditionalSteps) and use the following code:
 
 ```csharp
 switch (state)
@@ -124,7 +128,7 @@ Let's say we want to make sure:
 2. The password is secure
 3. We're not removing an active user
 
-For that, we [create a class implementing `IValidate`](https://github.com/eestein/blayer/wiki/Creating-Validations) and use the following code:
+For that, we [create a class implementing `IValidate`](https://github.com/eestein/blayer/wiki/Creating-Validations), in this case a `User` class and use the following code:
 
 ```csharp
 switch (state)
@@ -162,7 +166,42 @@ switch (state)
 ```
 
 ### INotify
-Is ...
+Is used when we need to execute actions after the entity has been persisted to the database. This is used for repetitive tasks that happen every time a record is **successfully** created/updated and/or removed.
+
+Example: 
+
+Let's say we need to notify by email the administrator(s) every time a record of type `X` is removed. We [create a class implementing `INotify`](https://github.com/eestein/blayer/wiki/Creating-Notifications) and use the following code:
+
+```csharp
+switch (state)
+{
+    // If the entity was added (data creation)
+    case System.Data.Entity.EntityState.Added:
+        {
+
+        }
+        break;
+    // If the entity was removed (data removal)
+    case System.Data.Entity.EntityState.Deleted:
+        {
+            Tools.SendEmailToAdministrators(
+                $"Record {entity.Name} has been removed by {((User)ctx.LoggedUser).Name}");
+        }
+        break;
+    // If the entity was updated (data update)
+    case System.Data.Entity.EntityState.Modified:
+        {
+
+        }
+        break;
+    default:
+        break;
+}
+```
+
+This way every time we remove a record of type `X` the administrator(s) will be notified by email.
+
+***
 
 Every class implementing any of those interfaces will have a method with a switch inside. Depending on the state of the record a specific section is hit. The properties are as informed below:
 
