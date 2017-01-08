@@ -72,5 +72,47 @@ We inform the `Id` of the record being update, its new values and lastly the cha
 
 
 ## Get
+To retrieve information we can use several approaches, by ID, get all records and filter the records:
+
+### By ID:
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    return ctx.GetRepository<Account>().GetById(id);
+}
+```
+
+### All records:
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    return ctx.GetRepository<Account>().GetAll();
+}
+```
+
+### Filtering records:
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    return ctx.GetRepository<Account>().GetAll().Where(a => a.Name.Contains(query));
+}
+```
+
+#### OR
+
+```csharp
+using (var ctx = new AppContext(new AppConfiguration()))
+{
+    var accounts = ctx.GetRepository<Account>().GetAll();
+    
+    if(!string.IsNullOrWhiteSpace(query))
+        accounts = accounts.Where(a => a.Name.Contains(query));
+
+    return accounts;
+}
+```
 
 ## Delete
