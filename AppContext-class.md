@@ -242,7 +242,8 @@ Usually you won't need to use this method, since most people use the `using` con
 ```csharp
 using (var ctx = new AppContext(new AppConfiguration()))
 {
-    ctx.LoggedUser = ctx.GetRepository<User, UserRepository>().GetByUsername("mr_user"); // repository specific method
+    ctx.LoggedUser = ctx.GetRepository<User, UserRepository>()
+       .GetByUsername("mr_user"); // repository specific method
     
     ctx.DeleteWhere<Account>(a => ids.Contains(a.AccountId));
     ctx.Save();
