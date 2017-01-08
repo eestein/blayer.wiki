@@ -60,11 +60,11 @@ public AccountViewModel Update(AccountViewModel data)
             Name = data.Name,
             IsActive = LoggedUser.IsSuperAdmin() || data.IsActive
         }, data.ChangedProperties);
+
+        ctx.Save(false);
+
+        return account.ToViewModel();
     }
-
-    ctx.Save(false);
-
-    return account.ToViewModel();
 }
 ```
 
