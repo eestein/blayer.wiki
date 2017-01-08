@@ -91,9 +91,10 @@ namespace Your.Namespace.Domain.Validations
                 // If the entity was added (data creation)
                 case System.Data.Entity.EntityState.Added:
                     {
+                        // see [1]
                         if (ctx.GetRepository<User>().GetAll().Any(u => u.Username == entity.Username))
                             throw new BusinessException("The username you entered already exists, please choose another one.");
-
+                        // see [1]
                         if (!string.IsNullOrWhiteSpace(entity.Name))
                             throw new BusinessException("Please inform the name.");
                     }
@@ -107,9 +108,11 @@ namespace Your.Namespace.Domain.Validations
                 // If the entity was updated (data update)
                 case System.Data.Entity.EntityState.Modified:
                     {
+                        // see [1]
                         if (ctx.GetRepository<User>().GetAll().Any(u => u.Username == entity.Username && u.UserId != dbEntity.UserId))
                             throw new BusinessException("The username you entered already exists, please choose another one.");
 
+                        // see [1]
                         if (!string.IsNullOrWhiteSpace(entity.Name))
                             throw new BusinessException("Please inform the name.");
                     }
@@ -143,3 +146,5 @@ namespace Your.Namespace.Domain.Repositories
 That's it, now `Blayer.Data` knows about this customization.
 
 Now every time we add or update a record of type User the name and username will be validated.
+
+> [1] `BusinessException` is included as part of the library, though you don't need to use. You can use your own custom exception.
