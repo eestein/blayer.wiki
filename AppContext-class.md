@@ -1,5 +1,5 @@
 * [Constructor](https://github.com/eestein/blayer/wiki/AppContext-class#constructor)
-* [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#get-repository)
+* [GetRepository](https://github.com/eestein/blayer/wiki/AppContext-class#getrepository)
 
 ## Constructor
 
@@ -36,3 +36,28 @@ using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()
 ```
 
 ## GetRepository
+
+### `IRepository<T> GetRepository<T>()`
+* Retrieves a repository representing the database entity of the informed type.
+
+* `T : EntityBase` - Repository base class type
+ 
+***
+**Usage:**
+
+```csharp
+
+```
+
+### `TReturn GetRepository<T, TReturn>()`
+* Retrieves a repository casting to a specific type. Using it this way we're able to use repository specific methods.
+
+* `T : EntityBase` - Repository base class type (your POCO class)
+* `TReturn : Repository<T>` - Repository type
+ 
+***
+**Usage:**
+
+```csharp
+
+```
