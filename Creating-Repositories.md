@@ -20,4 +20,15 @@ If you created a POCO project, which you should've :), you must add this using:
 
 `using Your.Namespace.Poco;`
 
+After creating a repository we need to add it to our repository configuration class. For example:
+
+```csharp
+public class AppConfiguration : RepositoryConfiguration
+{
+    public StateRepository StateRepository;
+}
+```
+
+Now `Blayer.Data` knows about `StateRepository`.
+
 This is it for now, in other sections, when we start to work with customizations, we'll come back to this file and update it.
