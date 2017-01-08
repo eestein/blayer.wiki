@@ -114,7 +114,52 @@ switch (state)
 This way every time we add or update one of the records represented by this repository the property `LastAction` will be automatically updated.
 
 ### IValidate
-Is ...
+Is used when we need to validate the records. Exceptions thrown here will prevent the entity of having its data persisted. We might use different validations for every time a record is created/updated and/or removed.
+
+Example: 
+
+Let's say we want to make sure:
+
+1. The user's name is longer than 4 characters
+2. The password is secure
+3. We're not removing an active user
+
+For that, we [create a class implementing `IValidate`](https://github.com/eestein/blayer/wiki/Creating-Validations) and use the following code:
+
+```csharp
+switch (state)
+{
+    // If the entity was added (data creation)
+    case System.Data.Entity.EntityState.Added:
+        {
+            if(string.IsNullOrWhiteSpace(entity.Name) || entity.Name.Length <= 4)
+                throw new BusinessException("Please inform a valid name.");
+
+            if(!Tools.IsPasswordSecure(entity.Password))
+                throw new BusinessException("Please inform a secure password.");
+        }
+        break;
+    // If the entity was removed (data removal)
+    case System.Data.Entity.EntityState.Deleted:
+        {
+            if(entity.IsActive)
+                throw new BusinessException("Active users can't be removed.");
+        }
+        break;
+    // If the entity was updated (data update)
+    case System.Data.Entity.EntityState.Modified:
+        {
+            if(entity.Name != dbEntity.Name && (string.IsNullOrWhiteSpace(entity.Name) || entity.Name.Length <= 4))
+                throw new BusinessException("Please inform a valid name.");
+
+            if(!string.IsNullOrWhiteSpace(entity.Password) && !Tools.IsPasswordSecure(entity.Password))
+                throw new BusinessException("Please inform a secure password.");
+        }
+        break;
+    default:
+        break;
+}
+```
 
 ### INotify
 Is ...
