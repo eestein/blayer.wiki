@@ -43,7 +43,9 @@ You must create a connection string with the entry's name `DbConnection`. This w
 example
 
 ```xml
-<add name="DbConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=MyDatabase;Integrated Security=True;MultipleActiveResultSets=True" />
+<connectionStrings>
+    <add name="DbConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=MyDatabase;Integrated Security=True;MultipleActiveResultSets=True" />
+  </connectionStrings>
 ```
 
 ### Inside the POCO project
