@@ -37,6 +37,15 @@ namespace UserNamespace
 
 This project **should** reference `Blayer.Data` and `Your.Namespace.Poco` (if you have that project).
 
+# Add connection string
+You must create a connection string with the entry's name `DbConnection`. This will tell Blayer which database to connect to.
+
+example
+
+```xml
+<add name="DbConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=MyTable;Integrated Security=True;MultipleActiveResultSets=True" />
+```
+
 ### Inside the POCO project
 
 Just your regular POCO classes
