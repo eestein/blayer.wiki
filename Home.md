@@ -3,6 +3,17 @@ Here you'll find detailed information on how to use the library.
 
 Here's how to get started:
 
+# Add connection string
+You must create a connection string with the entry's name `DbConnection`. This will tell Blayer which database to connect to.
+
+example
+
+```xml
+<connectionStrings>
+    <add name="DbConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=MyDatabase;Integrated Security=True;MultipleActiveResultSets=True" />
+  </connectionStrings>
+```
+
 # Project Structure
 
 You only need one project to handle your domain interactions to work with `Blayer.Data`, but desirably you'd have the following structure:
@@ -36,17 +47,6 @@ namespace UserNamespace
 ```
 
 This project **should** reference `Blayer.Data` and `Your.Namespace.Poco` (if you have that project).
-
-# Add connection string
-You must create a connection string with the entry's name `DbConnection`. This will tell Blayer which database to connect to.
-
-example
-
-```xml
-<connectionStrings>
-    <add name="DbConnection" providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=MyDatabase;Integrated Security=True;MultipleActiveResultSets=True" />
-  </connectionStrings>
-```
 
 ### Inside the POCO project
 
