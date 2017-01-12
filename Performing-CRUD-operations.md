@@ -53,7 +53,7 @@ public AccountViewModel Update(AccountViewModel data)
 {
     using (var ctx = new AppContext(new AppConfiguration()))
     {
-        var account = ctx.GetRepository<Account>().GetById(id);
+        var account = ctx.GetRepository<Account>().GetById(data.Id);
 
         account.LastAction = DateTime.Now; // should be done using `IAdditionalStep`. Here only for learning purposes
         account.Name = data.Name;
@@ -75,7 +75,7 @@ public AccountViewModel Update(AccountViewModel data)
     {
         var account = ctx.Update(new Account
         {
-            AccountId = (int)data.Id,
+            AccountId = data.Id,
             LastAction = DateTime.Now, // should be done using `IAdditionalStep`. Here only for learning purposes
             Name = data.Name,
             IsActive = LoggedUser.IsSuperAdmin() || data.IsActive
