@@ -53,6 +53,26 @@ public AccountViewModel Update(AccountViewModel data)
 {
     using (var ctx = new AppContext(new AppConfiguration()))
     {
+        var account = ctx.GetRepository<Account>().GetById(id);
+
+        account.LastAction = DateTime.Now; // should be done using `IAdditionalStep`. Here only for learning purposes
+        account.Name = data.Name;
+        account.IsActive = LoggedUser.IsSuperAdmin() || data.IsActive;
+
+        ctx.Save(false);
+
+        return account.ToViewModel();
+    }
+}
+```
+
+**In the future, once the `Update` method is fixed, we'll also be able to update a record this way:**
+
+```csharp
+public AccountViewModel Update(AccountViewModel data)
+{
+    using (var ctx = new AppContext(new AppConfiguration()))
+    {
         var account = ctx.Update(new Account
         {
             AccountId = (int)data.Id,
