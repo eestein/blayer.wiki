@@ -5,11 +5,11 @@ Here's how to get started:
 
 # Add connection string
 
-* Since `1.0.20`:
+* Since `1.0.21`:
 
 Just add any regular connection string, with the name of your choice.
 
-* Before `1.0.20`:
+* Before `1.0.21`:
 
 You must create a connection string with the entry's name `DbConnection`. This will tell Blayer which database to connect to.
 
