@@ -4,6 +4,13 @@ Here you'll find detailed information on how to use the library.
 Here's how to get started:
 
 # Add connection string
+
+* Since `1.0.20`:
+
+Just add any regular connection string, with the name of your choice.
+
+* Before `1.0.20`:
+
 You must create a connection string with the entry's name `DbConnection`. This will tell Blayer which database to connect to.
 
 example
@@ -42,6 +49,11 @@ namespace UserNamespace
 {
     public class AppConfiguration : RepositoryConfiguration
     {
+        public AppConfiguration()
+        {
+            // If not set, blayer will look for a connection string named "DbConnection"
+            ConnectionString = "YourConnectionStringOrName";
+        }
     }
 }
 ```
