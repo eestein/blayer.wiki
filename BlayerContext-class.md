@@ -7,7 +7,7 @@
 
 ## Constructor
 
-### `AppContext(RepositoryConfiguration config, params IRepository[] repositories)`
+### `BlayerContext(RepositoryConfiguration config, params IRepository[] repositories)`
 * Creates a new context using repositories from the informed configuration. If `repositories` is informed, they are concatenated into the config ones.
 * Parameters:
   * `RepositoryConfiguration config` - Repository configuration
