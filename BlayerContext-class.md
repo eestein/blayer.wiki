@@ -19,6 +19,12 @@ Repository configuration class:
 ```csharp
 public class AppConfiguration : RepositoryConfiguration
 {
+    public AppConfiguration()
+    {
+        // If not set, blayer will look for a connection string named "DbConnection"
+        ConnectionString = "YourConnectionStringOrName";
+    }
+
     public StateRepository StateRepository;
     public CountryRepository CountryRepository;
     public CityRepository CityRepository;
@@ -27,7 +33,7 @@ public class AppConfiguration : RepositoryConfiguration
 
 Business logic layer:
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     return ctx.GetRepository<Country>().GetAll();
 }
@@ -35,7 +41,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 
 Using extra repositories:
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()))
+using (var ctx = new BlayerContext(new AppConfiguration(), new DistrictRepository()))
 {
     return ctx.GetRepository<District>().GetAll();
 }
@@ -54,7 +60,7 @@ using (var ctx = new AppContext(new AppConfiguration(), new DistrictRepository()
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var countryRepository = ctx.GetRepository<Country>();
     return countryRepository.GetAll();
@@ -84,7 +90,7 @@ public class CountryRepository : Repository<Country>
 
 Usage:
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     return ctx.GetRepository<Country, CountryRepository>()
               .GetByCountryCode("USA"); // repository specific method
@@ -109,7 +115,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var account = ctx.Add(new Account
     {
@@ -131,7 +137,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var account = ctx.Add<Account>();
 
@@ -155,7 +161,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var account = ctx.Update(new Account
     {
@@ -180,7 +186,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var account = ctx.GetRepository<Account>().GetById(id);
     ctx.Delete(account);
@@ -200,7 +206,7 @@ using (var ctx = new AppContext(new AppConfiguration()))
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     var ids = new [] { 15, 22, 351, 11 };
     
@@ -240,7 +246,7 @@ Usually you won't need to use this method, since most people use the `using` con
 **Usage:**
 
 ```csharp
-using (var ctx = new AppContext(new AppConfiguration()))
+using (var ctx = new BlayerContext(new AppConfiguration()))
 {
     ctx.LoggedUser = ctx.GetRepository<User, UserRepository>()
        .GetByUsername("mr_user"); // repository specific method
