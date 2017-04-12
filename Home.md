@@ -66,6 +66,12 @@ Just your regular POCO classes
 
 # Setting up the templates
 
+## VS 2017+
+
+> Pending
+
+## VS 2015 and older
+
 Copy the folders under `Blayer.Data/Templates` to:
 
 `C:\Program Files (x86)\<your_vs_version>\Common7\IDE\ItemTemplates\CSharp\Blayer`
